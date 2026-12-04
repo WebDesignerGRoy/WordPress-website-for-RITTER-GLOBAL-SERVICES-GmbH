@@ -1,0 +1,1523 @@
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RITTER GLOBAL SERVICES GmbH | Expedition Vehicle Consulting, Support & Service</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Montserrat', 'sans-serif'],
+                    },
+                    colors: {
+                        ritter: {
+                            dark: '#141920',
+                            slate: '#262E38',
+                            steel: '#4F5D6B',
+                            light: '#F4F6F8',
+                            red: '#C8232C',
+                            redDark: '#A31820',
+                            amber: '#D97706'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* High readability & accessibility for 40-70 demographic */
+        body {
+            font-size: 1.0625rem;
+            line-height: 1.65;
+            color: #1F2937;
+        }
+        .nav-dropdown:hover .dropdown-menu {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        .dropdown-menu {
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(8px);
+            transition: all 0.2s ease-in-out;
+        }
+        .hero-overlay {
+            background: linear-gradient(90deg, rgba(20, 25, 32, 0.92) 0%, rgba(20, 25, 32, 0.75) 55%, rgba(20, 25, 32, 0.35) 100%);
+        }
+        @media (max-width: 768px) {
+            .hero-overlay {
+                background: linear-gradient(180deg, rgba(20, 25, 32, 0.88) 0%, rgba(20, 25, 32, 0.94) 100%);
+            }
+        }
+    </style>
+</head>
+<body class="bg-white antialiased selection:bg-ritter-red selection:text-white">
+
+    <!-- PROMINENT BREAKING NEWS BANNER (Editable / Interactive) -->
+    <div id="breaking-news-banner" class="bg-ritter-red text-white border-b border-white/15 relative z-50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-3 text-sm md:text-base font-medium">
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded bg-black/30 text-xs font-bold uppercase tracking-wider shrink-0">
+                    <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+                    <span data-i18n="bannerTag">Breaking News</span>
+                </span>
+                <p id="banner-text-display" class="leading-snug" data-i18n="bannerText">
+                    New Pre-Owned Arrival: MAN TGM 18.340 4x4 Expedition Truck now available for inspection at our headquarters in Germany.
+                </p>
+            </div>
+            <div class="flex items-center gap-3 shrink-0">
+                <a href="#preowned" class="text-xs md:text-sm font-semibold underline underline-offset-4 hover:text-amber-200 transition whitespace-nowrap" data-i18n="bannerCta">
+                    View Vehicle →
+                </a>
+                <button onclick="openBannerEditor()" title="Simulate WordPress Admin Quick-Edit" class="inline-flex items-center gap-1 text-xs bg-white/15 hover:bg-white/25 px-2.5 py-1 rounded transition">
+                    <i data-lucide="edit-3" class="w-3.5 h-3.5"></i>
+                    <span>CMS Edit</span>
+                </button>
+                <button onclick="dismissBanner()" aria-label="Close announcement banner" class="p-1 hover:bg-black/20 rounded transition">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOP UTILITY BAR -->
+    <div class="bg-ritter-dark text-gray-300 text-sm border-b border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-11 flex items-center justify-between">
+            <div class="flex items-center gap-6">
+                <span class="hidden md:inline-flex items-center gap-2">
+                    <i data-lucide="map-pin" class="w-4 h-4 text-ritter-red"></i>
+                    <span>Germany • Worldwide Expedition Support</span>
+                </span>
+                <a href="tel:+49721000000" class="inline-flex items-center gap-2 hover:text-white transition">
+                    <i data-lucide="phone" class="w-4 h-4 text-ritter-red"></i>
+                    <span>+49 (0) 7246 / 94 28 80</span>
+                </a>
+                <a href="mailto:info@ritter-global-services.com" class="hidden sm:inline-flex items-center gap-2 hover:text-white transition">
+                    <i data-lucide="mail" class="w-4 h-4 text-ritter-red"></i>
+                    <span>info@ritter-global-services.com</span>
+                </a>
+            </div>
+
+            <!-- Language Switcher (EN / DE + expandable) -->
+            <div class="flex items-center gap-3">
+                <div class="flex items-center bg-gray-800/90 rounded p-0.5 border border-gray-700" role="group" aria-label="Language selector">
+                    <button id="lang-en" onclick="setLanguage('en')" class="px-2.5 py-1 rounded text-xs font-bold bg-ritter-red text-white transition">
+                        EN
+                    </button>
+                    <button id="lang-de" onclick="setLanguage('de')" class="px-2.5 py-1 rounded text-xs font-bold text-gray-300 hover:text-white transition">
+                        DE
+                    </button>
+                    <div class="relative group">
+                        <button class="px-2 py-1 text-xs text-gray-400 hover:text-white flex items-center gap-0.5" title="More languages planned">
+                            <span>+</span>
+                            <i data-lucide="globe" class="w-3.5 h-3.5"></i>
+                        </button>
+                        <div class="hidden group-hover:block absolute right-0 mt-1 w-44 bg-ritter-slate text-xs text-gray-200 p-2.5 rounded shadow-xl border border-gray-700 z-50">
+                            Multi-language ready (FR / ES expandable via WPML)
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN HEADER & NAVIGATION -->
+    <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-gray-200 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-24">
+                
+                <!-- Brand Logo -->
+                <a href="#home" class="flex items-center gap-3.5 group focus:outline-none">
+                    <div class="w-12 h-12 bg-ritter-dark text-white flex flex-col items-center justify-center rounded border-b-4 border-ritter-red shadow-sm group-hover:bg-ritter-slate transition">
+                        <span class="font-heading font-extrabold text-xl tracking-tighter leading-none">RGS</span>
+                        <span class="text-[9px] tracking-widest uppercase text-gray-300 mt-0.5">GmbH</span>
+                    </div>
+                    <div>
+                        <span class="block font-heading font-extrabold text-lg sm:text-xl tracking-tight text-ritter-dark leading-none">
+                            RITTER GLOBAL SERVICES
+                        </span>
+                        <span class="block text-xs sm:text-sm font-medium text-gray-500 mt-1" data-i18n="brandTagline">
+                            Expedition Vehicle Competence • Since 1977
+                        </span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation (All 9 requested items + Company sub-menu) -->
+                <nav class="hidden xl:flex items-center space-x-1" aria-label="Main Navigation">
+                    <a href="#home" class="px-3 py-2 rounded-md text-base font-semibold text-ritter-red bg-red-50/70 transition" data-i18n="navHome">Home</a>
+
+                    <!-- 2. Company Dropdown (History, Concept, Team, References) -->
+                    <div class="relative nav-dropdown">
+                        <button class="px-3 py-2 rounded-md text-base font-medium text-gray-800 hover:text-ritter-red hover:bg-gray-50 inline-flex items-center gap-1 transition">
+                            <span data-i18n="navCompany">Company</span>
+                            <i data-lucide="chevron-down" class="w-4 h-4 text-gray-500"></i>
+                        </button>
+                        <div class="dropdown-menu absolute left-0 mt-1 w-60 bg-white rounded-lg shadow-xl border border-gray-200 py-2 z-50">
+                            <a href="#company" onclick="switchCompanyTab('history')" class="flex items-center justify-between px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50 hover:text-ritter-red">
+                                <span data-i18n="navHistory">History</span>
+                                <span class="text-xs text-gray-400">50 Yrs</span>
+                            </a>
+                            <a href="#company" onclick="switchCompanyTab('concept')" class="flex items-center justify-between px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50 hover:text-ritter-red">
+                                <span data-i18n="navConcept">Concept</span>
+                                <i data-lucide="compass" class="w-3.5 h-3.5 text-gray-400"></i>
+                            </a>
+                            <a href="#company" onclick="switchCompanyTab('team')" class="flex items-center justify-between px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50 hover:text-ritter-red">
+                                <span data-i18n="navTeam">Team</span>
+                                <i data-lucide="users" class="w-3.5 h-3.5 text-gray-400"></i>
+                            </a>
+                            <a href="#company" onclick="switchCompanyTab('references')" class="flex items-center justify-between px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50 hover:text-ritter-red">
+                                <span data-i18n="navReferences">References</span>
+                                <i data-lucide="award" class="w-3.5 h-3.5 text-gray-400"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <a href="#consulting" class="px-3 py-2 rounded-md text-base font-medium text-gray-800 hover:text-ritter-red hover:bg-gray-50 transition" data-i18n="navConsulting">Consulting</a>
+                    <a href="#support" class="px-3 py-2 rounded-md text-base font-medium text-gray-800 hover:text-ritter-red hover:bg-gray-50 transition" data-i18n="navSupport">Support</a>
+                    <a href="#service" class="px-3 py-2 rounded-md text-base font-medium text-gray-800 hover:text-ritter-red hover:bg-gray-50 transition" data-i18n="navService">Service</a>
+                    <a href="#products" class="px-3 py-2 rounded-md text-base font-medium text-gray-800 hover:text-ritter-red hover:bg-gray-50 transition" data-i18n="navProducts">Products</a>
+                    <a href="#preowned" class="px-3 py-2 rounded-md text-base font-medium text-gray-800 hover:text-ritter-red hover:bg-gray-50 transition" data-i18n="navPreowned">Preowned</a>
+                    <a href="#news" class="px-3 py-2 rounded-md text-base font-medium text-gray-800 hover:text-ritter-red hover:bg-gray-50 transition" data-i18n="navNews">News</a>
+                    <a href="#contact" class="ml-2 px-4 py-2.5 rounded-md text-base font-semibold bg-ritter-dark text-white hover:bg-ritter-red transition shadow-sm" data-i18n="navContact">Contact</a>
+                </nav>
+
+                <!-- Mobile & Tablet Menu Button -->
+                <div class="xl:hidden flex items-center gap-2">
+                    <a href="#contact" class="hidden sm:inline-flex px-4 py-2 rounded-md text-sm font-semibold bg-ritter-red text-white">
+                        Enquire
+                    </a>
+                    <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="p-2.5 rounded-md text-gray-700 hover:bg-gray-100 focus:outline-none" aria-label="Open Navigation Menu">
+                        <i data-lucide="menu" class="w-7 h-7"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Drawer -->
+        <div id="mobile-menu" class="hidden xl:hidden bg-white border-t border-gray-200 px-4 pt-3 pb-6 space-y-1 shadow-xl">
+            <a href="#home" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-md text-lg font-semibold text-ritter-red bg-red-50">1. Home</a>
+            
+            <div class="border-l-2 border-gray-200 ml-3 pl-3 py-1 space-y-1">
+                <p class="text-xs font-bold uppercase tracking-wider text-gray-400 px-2">2. Company</p>
+                <a href="#company" onclick="switchCompanyTab('history'); toggleMobileMenu()" class="block px-2 py-1.5 text-base font-medium text-gray-700 hover:text-ritter-red">• History</a>
+                <a href="#company" onclick="switchCompanyTab('concept'); toggleMobileMenu()" class="block px-2 py-1.5 text-base font-medium text-gray-700 hover:text-ritter-red">• Concept</a>
+                <a href="#company" onclick="switchCompanyTab('team'); toggleMobileMenu()" class="block px-2 py-1.5 text-base font-medium text-gray-700 hover:text-ritter-red">• Team</a>
+                <a href="#company" onclick="switchCompanyTab('references'); toggleMobileMenu()" class="block px-2 py-1.5 text-base font-medium text-gray-700 hover:text-ritter-red">• References</a>
+            </div>
+
+            <a href="#consulting" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-md text-lg font-medium text-gray-800 hover:bg-gray-50">3. Consulting</a>
+            <a href="#support" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-md text-lg font-medium text-gray-800 hover:bg-gray-50">4. Support</a>
+            <a href="#service" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-md text-lg font-medium text-gray-800 hover:bg-gray-50">5. Service</a>
+            <a href="#products" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-md text-lg font-medium text-gray-800 hover:bg-gray-50">6. Products</a>
+            <a href="#preowned" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-md text-lg font-medium text-gray-800 hover:bg-gray-50">7. Preowned</a>
+            <a href="#news" onclick="toggleMobileMenu()" class="block px-3 py-2.5 rounded-md text-lg font-medium text-gray-800 hover:bg-gray-50">8. News & Videos</a>
+            <a href="#contact" onclick="toggleMobileMenu()" class="block px-3 py-3 mt-2 text-center rounded-md text-lg font-bold bg-ritter-red text-white">9. Contact Us</a>
+        </div>
+    </header>
+
+    <!-- 1. HERO SECTION (Using the provided reference image of the RGS headquarters & expedition trucks) -->
+    <section id="home" class="relative min-h-[640px] lg:min-h-[700px] flex items-center bg-ritter-dark overflow-hidden">
+        <!-- Provided Reference Image -->
+        <img 
+            src="https://www.designarena.ai/u/46cac8c4-a6ef-452f-bc48-9c166125c678" 
+            alt="RITTER GLOBAL SERVICES GmbH Facility and Expedition Vehicles in Germany" 
+            class="absolute inset-0 w-full h-full object-cover object-center"
+        />
+        <div class="hero-overlay absolute inset-0"></div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 md:py-24 w-full">
+            <div class="max-w-3xl text-white">
+                <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/20 text-amber-300 text-sm font-semibold mb-6">
+                    <i data-lucide="shield-check" class="w-4 h-4"></i>
+                    <span data-i18n="heroBadge">Nearly 50 Years of Expedition Vehicle Engineering</span>
+                </div>
+
+                <h1 class="font-heading font-extrabold text-3xl sm:text-5xl lg:text-6xl leading-tight tracking-tight mb-6" data-i18n="heroTitle">
+                    Independent Expertise for Global Expedition Vehicles.
+                </h1>
+
+                <p class="text-lg sm:text-xl text-gray-200 leading-relaxed mb-8 font-normal" data-i18n="heroSubtitle">
+                    Led by <strong class="text-white font-semibold">Thomas Ritter</strong>—founder and former technical director of UNICAT GmbH—we advise discerning travellers on vehicle planning, worldwide logistics, specialist upgrades, and certified pre-owned expedition trucks.
+                </p>
+
+                <div class="flex flex-wrap items-center gap-4">
+                    <a href="#consulting" class="px-7 py-4 rounded-md bg-ritter-red hover:bg-ritter-redDark text-white font-semibold text-base sm:text-lg shadow-lg inline-flex items-center gap-2.5 transition">
+                        <span data-i18n="heroBtnPrimary">Explore Our Services</span>
+                        <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    </a>
+                    <a href="#products" class="px-7 py-4 rounded-md bg-white/15 hover:bg-white/25 backdrop-blur-sm text-white border border-white/30 font-semibold text-base sm:text-lg inline-flex items-center gap-2.5 transition">
+                        <span data-i18n="heroBtnSecondary">Browse Specialist Products</span>
+                    </a>
+                </div>
+
+                <!-- Key Trust Pillars -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-6 mt-12 pt-8 border-t border-white/20">
+                    <div>
+                        <p class="font-heading font-bold text-2xl sm:text-3xl text-white">~50 Yrs</p>
+                        <p class="text-sm text-gray-300 mt-0.5">Industry Experience</p>
+                    </div>
+                    <div>
+                        <p class="font-heading font-bold text-2xl sm:text-3xl text-white">UNICAT</p>
+                        <p class="text-sm text-gray-300 mt-0.5">Founder Heritage</p>
+                    </div>
+                    <div>
+                        <p class="font-heading font-bold text-2xl sm:text-3xl text-white">Global</p>
+                        <p class="text-sm text-gray-300 mt-0.5">Shipping & Relocation</p>
+                    </div>
+                    <div>
+                        <p class="font-heading font-bold text-2xl sm:text-3xl text-white">100%</p>
+                        <p class="text-sm text-gray-300 mt-0.5">Proven Components</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. COMPANY SECTION (Interactive Subpages: History, Concept, Team, References) -->
+    <section id="company" class="py-20 bg-ritter-light border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <!-- Section Header -->
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-12 gap-6">
+                <div>
+                    <span class="text-ritter-red font-bold uppercase tracking-wider text-sm">02 / Company Profile</span>
+                    <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-ritter-dark mt-2" data-i18n="companyHeading">
+                        Decades of Real-World Expedition Knowledge
+                    </h2>
+                </div>
+                
+                <!-- Interactive Sub-Navigation Tabs matching required sitemap -->
+                <div class="inline-flex flex-wrap bg-white p-1.5 rounded-lg shadow-sm border border-gray-200 gap-1" role="tablist">
+                    <button onclick="switchCompanyTab('history')" id="tab-btn-history" class="company-tab-btn px-4 py-2.5 rounded-md text-sm sm:text-base font-semibold bg-ritter-dark text-white transition">
+                        History
+                    </button>
+                    <button onclick="switchCompanyTab('concept')" id="tab-btn-concept" class="company-tab-btn px-4 py-2.5 rounded-md text-sm sm:text-base font-semibold text-gray-700 hover:bg-gray-100 transition">
+                        Concept
+                    </button>
+                    <button onclick="switchCompanyTab('team')" id="tab-btn-team" class="company-tab-btn px-4 py-2.5 rounded-md text-sm sm:text-base font-semibold text-gray-700 hover:bg-gray-100 transition">
+                        Team
+                    </button>
+                    <button onclick="switchCompanyTab('references')" id="tab-btn-references" class="company-tab-btn px-4 py-2.5 rounded-md text-sm sm:text-base font-semibold text-gray-700 hover:bg-gray-100 transition">
+                        References
+                    </button>
+                </div>
+            </div>
+
+            <!-- TAB 1: HISTORY (Default) -->
+            <div id="tab-panel-history" class="company-tab-panel bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
+                <div class="grid grid-cols-1 lg:grid-cols-12">
+                    <div class="lg:col-span-7 p-8 sm:p-12 flex flex-col justify-center">
+                        <div class="inline-flex items-center gap-2 text-sm font-bold text-ritter-red uppercase tracking-wider mb-3">
+                            <i data-lucide="history" class="w-4 h-4"></i>
+                            <span>Thomas Ritter • Pioneer Since 1977</span>
+                        </div>
+                        <h3 class="font-heading font-bold text-2xl sm:text-3xl text-ritter-dark mb-5">
+                            Nearly 50 Years Shaping the Modern Expedition Vehicle
+                        </h3>
+                        <p class="text-gray-700 mb-4 leading-relaxed">
+                            Few individuals have influenced long-distance overland travel as profoundly as <strong>Thomas Ritter</strong>. As the founder and longtime Technical Director of <strong>UNICAT GmbH</strong>, he spent decades engineering autonomous expedition vehicles capable of traversing the most unforgiving terrains on Earth.
+                        </p>
+                        <p class="text-gray-700 mb-6 leading-relaxed">
+                            With <strong>RITTER GLOBAL SERVICES GmbH</strong>, Thomas Ritter channels nearly half a century of hands-on chassis engineering, body construction, and global recovery expertise into an independent advisory and service center based in Germany.
+                        </p>
+
+                        <!-- Timeline Milestones -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6 border-t border-gray-200">
+                            <div class="bg-ritter-light p-4 rounded-lg border-l-4 border-ritter-red">
+                                <span class="text-xs font-bold uppercase text-gray-500">Late 1970s</span>
+                                <p class="font-bold text-ritter-dark mt-1">First Overlanding Builds</p>
+                                <p class="text-sm text-gray-600 mt-1">Pioneering heavy-duty 4x4 and 6x6 chassis solutions.</p>
+                            </div>
+                            <div class="bg-ritter-light p-4 rounded-lg border-l-4 border-ritter-red">
+                                <span class="text-xs font-bold uppercase text-gray-500">1990 – 2020s</span>
+                                <p class="font-bold text-ritter-dark mt-1">UNICAT GmbH Era</p>
+                                <p class="text-sm text-gray-600 mt-1">Founder & Technical Director setting global safety benchmarks.</p>
+                            </div>
+                            <div class="bg-ritter-light p-4 rounded-lg border-l-4 border-ritter-red">
+                                <span class="text-xs font-bold uppercase text-gray-500">Today</span>
+                                <p class="font-bold text-ritter-dark mt-1">Ritter Global Services</p>
+                                <p class="text-sm text-gray-600 mt-1">Independent consulting, global support, repairs & custom components.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-5 bg-ritter-slate text-white flex flex-col justify-between p-8 sm:p-10 relative">
+                        <div>
+                            <div class="flex items-center justify-between border-b border-white/15 pb-4 mb-6">
+                                <span class="text-xs uppercase tracking-widest text-gray-400 font-semibold">Headquarters • Germany</span>
+                                <span class="px-2.5 py-1 bg-ritter-red text-white text-xs font-bold rounded">Est. Heritage</span>
+                            </div>
+                            <img 
+                                src="https://www.designarena.ai/u/46cac8c4-a6ef-452f-bc48-9c166125c678" 
+                                alt="RITTER GLOBAL SERVICES Workshop and Fleet" 
+                                class="w-full h-56 object-cover rounded-lg mb-6 border border-white/10 shadow-md"
+                            />
+                            <blockquote class="text-lg italic text-gray-200 leading-relaxed mb-4">
+                                “True reliability in remote regions is never accidental. It is the result of selecting the right chassis, uncompromising components, and proven mechanical simplicity.”
+                            </blockquote>
+                        </div>
+                        <div class="flex items-center gap-4 pt-4 border-t border-white/15">
+                            <div class="w-12 h-12 rounded-full bg-ritter-red flex items-center justify-center font-heading font-bold text-lg">
+                                TR
+                            </div>
+                            <div>
+                                <p class="font-bold text-white">Thomas Ritter</p>
+                                <p class="text-sm text-gray-300">Managing Director, RITTER GLOBAL SERVICES GmbH</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 2: CONCEPT -->
+            <div id="tab-panel-concept" class="company-tab-panel hidden bg-white rounded-xl shadow-sm border border-gray-200 p-8 sm:p-12">
+                <div class="max-w-3xl mb-8">
+                    <span class="text-xs font-bold uppercase tracking-wider text-ritter-red">Our Philosophy</span>
+                    <h3 class="font-heading font-bold text-2xl sm:text-3xl text-ritter-dark mt-1 mb-4">
+                        Manufacturer-Independent Advice & Lifecycle Support
+                    </h3>
+                    <p class="text-gray-700">
+                        Buying or building an expedition vehicle is a major investment of both capital and time. Our concept eliminates costly mistakes by supporting owners before, during, and long after vehicle acquisition.
+                    </p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="p-6 rounded-lg bg-ritter-light border border-gray-200">
+                        <i data-lucide="compass" class="w-8 h-8 text-ritter-red mb-4"></i>
+                        <h4 class="font-heading font-bold text-xl text-ritter-dark mb-2">1. Objective Planning</h4>
+                        <p class="text-gray-600 text-base">We evaluate your travel routes, climate zones, and licensing requirements to specify the ideal chassis and cabin architecture.</p>
+                    </div>
+                    <div class="p-6 rounded-lg bg-ritter-light border border-gray-200">
+                        <i data-lucide="wrench" class="w-8 h-8 text-ritter-red mb-4"></i>
+                        <h4 class="font-heading font-bold text-xl text-ritter-dark mb-2">2. Proven Components</h4>
+                        <p class="text-gray-600 text-base">We partner directly with specialist manufacturers to supply heavy-duty aluminium wheels, multi-point locks, windows, and hatches.</p>
+                    </div>
+                    <div class="p-6 rounded-lg bg-ritter-light border border-gray-200">
+                        <i data-lucide="globe-2" class="w-8 h-8 text-ritter-red mb-4"></i>
+                        <h4 class="font-heading font-bold text-xl text-ritter-dark mb-2">3. Worldwide Continuity</h4>
+                        <p class="text-gray-600 text-base">From RoRo ocean shipping to remote spare-parts dispatch and factory refits in Germany, we stay by your side globally.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 3: TEAM -->
+            <div id="tab-panel-team" class="company-tab-panel hidden bg-white rounded-xl shadow-sm border border-gray-200 p-8 sm:p-12">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    <div class="border border-gray-200 rounded-xl p-6 bg-ritter-light">
+                        <div class="w-16 h-16 rounded-full bg-ritter-dark text-white flex items-center justify-center font-heading font-bold text-xl mb-4">TR</div>
+                        <h4 class="font-heading font-bold text-xl text-ritter-dark">Thomas Ritter</h4>
+                        <p class="text-sm font-semibold text-ritter-red mb-3">Founder & Managing Director</p>
+                        <p class="text-gray-600 text-sm leading-relaxed">Nearly 50 years in expedition vehicle engineering. Founder and former Technical Director of UNICAT GmbH. Lead consultant for chassis, architecture, and pre-owned valuations.</p>
+                    </div>
+                    <div class="border border-gray-200 rounded-xl p-6 bg-ritter-light">
+                        <div class="w-16 h-16 rounded-full bg-ritter-steel text-white flex items-center justify-center font-heading font-bold text-xl mb-4">MS</div>
+                        <h4 class="font-heading font-bold text-xl text-ritter-dark">Master Workshop Team</h4>
+                        <p class="text-sm font-semibold text-ritter-red mb-3">Diagnostics, Upgrades & Refits</p>
+                        <p class="text-gray-600 text-sm leading-relaxed">Specialists in MAN, Mercedes-Benz Unimog/Zetros, and Volvo heavy commercial drivetrains, electrical lithium-ion retrofits, and torsion-free subframe systems.</p>
+                    </div>
+                    <div class="border border-gray-200 rounded-xl p-6 bg-ritter-light">
+                        <div class="w-16 h-16 rounded-full bg-ritter-steel text-white flex items-center justify-center font-heading font-bold text-xl mb-4">GL</div>
+                        <h4 class="font-heading font-bold text-xl text-ritter-dark">Global Logistics Desk</h4>
+                        <p class="text-sm font-semibold text-ritter-red mb-3">International Shipping & Customs</p>
+                        <p class="text-gray-600 text-sm leading-relaxed">Coordinating Carnet de Passages, port handling, container/flat-rack freight, and insured vehicle relocations across North & South America, Africa, and Australia.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB 4: REFERENCES -->
+            <div id="tab-panel-references" class="company-tab-panel hidden bg-white rounded-xl shadow-sm border border-gray-200 p-8 sm:p-12">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="p-6 bg-ritter-light rounded-lg border border-gray-200">
+                        <div class="flex items-center gap-2 text-amber-500 mb-3">
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        </div>
+                        <p class="text-gray-700 italic mb-4">
+                            “Before commissioning our 6x6 expedition vehicle, Thomas Ritter reviewed every page of our technical specification. His advice saved us from severe axle-load issues and streamlined our shipping to Halifax.”
+                        </p>
+                        <p class="font-bold text-ritter-dark">— Richard & Evelyn M., United Kingdom (Pan-American Expedition)</p>
+                    </div>
+                    <div class="p-6 bg-ritter-light rounded-lg border border-gray-200">
+                        <div class="flex items-center gap-2 text-amber-500 mb-3">
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                            <i data-lucide="star" class="w-5 h-5 fill-current"></i>
+                        </div>
+                        <p class="text-gray-700 italic mb-4">
+                            “Upgrading our MAN TGM with RGS beadlock aluminium wheels and high-security hatches transformed both driving performance in soft sand and our peace of mind abroad.”
+                        </p>
+                        <p class="font-bold text-ritter-dark">— Dr. Klaus & Sabine H., Switzerland (Southern Africa Tour)</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- 3, 4, 5. CORE SERVICES: CONSULTING, SUPPORT, SERVICE -->
+    <section class="py-20 bg-white border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-ritter-red font-bold uppercase tracking-wider text-sm">03 – 05 / Core Competencies</span>
+                <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-ritter-dark mt-2">
+                    Consulting, Global Support & Workshop Service
+                </h2>
+                <p class="text-gray-600 mt-4 text-lg">
+                    Structured around the complete lifecycle of your expedition vehicle—from initial concept to international relocation and ongoing technical upgrades.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                
+                <!-- 3. CONSULTING -->
+                <div id="consulting" class="scroll-mt-28 rounded-xl border border-gray-200 bg-white shadow-sm hover:shadow-md transition flex flex-col justify-between overflow-hidden">
+                    <div>
+                        <div class="bg-ritter-dark text-white p-6 flex items-center justify-between">
+                            <div>
+                                <span class="text-xs uppercase tracking-widest text-ritter-red font-bold">Section 03</span>
+                                <h3 class="font-heading font-bold text-2xl mt-0.5" data-i18n="cardConsultingTitle">Consulting</h3>
+                            </div>
+                            <div class="w-12 h-12 rounded-lg bg-white/10 flex items-center justify-center">
+                                <i data-lucide="clipboard-check" class="w-6 h-6 text-amber-400"></i>
+                            </div>
+                        </div>
+                        <div class="p-8">
+                            <p class="text-gray-700 mb-6">
+                                Independent, expert guidance for clients planning a new expedition build or purchasing an existing vehicle.
+                            </p>
+                            <ul class="space-y-3.5 text-gray-700 text-base">
+                                <li class="flex items-start gap-3">
+                                    <i data-lucide="check-circle-2" class="w-5 h-5 text-ritter-red shrink-0 mt-1"></i>
+                                    <span><strong>Concept & Layout Planning:</strong> Matching chassis (MAN, Unimog, Mercedes, Iveco) to your travel profile.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i data-lucide="check-circle-2" class="w-5 h-5 text-ritter-red shrink-0 mt-1"></i>
+                                    <span><strong>Builder & Specification Audit:</strong> Reviewing quotes, weight distribution, and technical drawings.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i data-lucide="check-circle-2" class="w-5 h-5 text-ritter-red shrink-0 mt-1"></i>
+                                    <span><strong>Pre-Purchase Inspections:</strong> Comprehensive condition appraisals of used expedition trucks.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="px-8 pb-8 pt-4 border-t border-gray-100">
+                        <button onclick="prefillInquiry('Consulting: Vehicle Planning & Build Advisory')" class="w-full py-3 px-4 rounded-md bg-ritter-light hover:bg-ritter-dark hover:text-white text-ritter-dark font-semibold text-base inline-flex items-center justify-center gap-2 transition">
+                            <span>Request Consulting Session</span>
+                            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 4. SUPPORT -->
+                <div id="support" class="scroll-mt-28 rounded-xl border border-gray-200 bg-white shadow-sm hover:shadow-md transition flex flex-col justify-between overflow-hidden">
+                    <div>
+                        <div class="bg-ritter-slate text-white p-6 flex items-center justify-between">
+                            <div>
+                                <span class="text-xs uppercase tracking-widest text-amber-400 font-bold">Section 04</span>
+                                <h3 class="font-heading font-bold text-2xl mt-0.5" data-i18n="cardSupportTitle">Worldwide Support</h3>
+                            </div>
+                            <div class="w-12 h-12 rounded-lg bg-white/10 flex items-center justify-center">
+                                <i data-lucide="ship" class="w-6 h-6 text-amber-400"></i>
+                            </div>
+                        </div>
+                        <div class="p-8">
+                            <p class="text-gray-700 mb-6">
+                                Seamless global logistics and remote technical assistance so you can focus on exploring the world safely.
+                            </p>
+                            <ul class="space-y-3.5 text-gray-700 text-base">
+                                <li class="flex items-start gap-3">
+                                    <i data-lucide="check-circle-2" class="w-5 h-5 text-ritter-red shrink-0 mt-1"></i>
+                                    <span><strong>Worldwide Ocean Shipping:</strong> RoRo and Flat-Rack freight to North/South America, Africa & Asia.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i data-lucide="check-circle-2" class="w-5 h-5 text-ritter-red shrink-0 mt-1"></i>
+                                    <span><strong>Vehicle Relocation & Storage:</strong> Insured transfer by professional drivers and secure German storage.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i data-lucide="check-circle-2" class="w-5 h-5 text-ritter-red shrink-0 mt-1"></i>
+                                    <span><strong>Global Spare Parts Dispatch:</strong> Express DHL/air-freight delivery of critical parts anywhere on earth.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="px-8 pb-8 pt-4 border-t border-gray-100">
+                        <button onclick="prefillInquiry('Support: Worldwide Shipping & Vehicle Relocation')" class="w-full py-3 px-4 rounded-md bg-ritter-light hover:bg-ritter-dark hover:text-white text-ritter-dark font-semibold text-base inline-flex items-center justify-center gap-2 transition">
+                            <span>Enquire About Shipping & Support</span>
+                            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 5. SERVICE -->
+                <div id="service" class="scroll-mt-28 rounded-xl border border-gray-200 bg-white shadow-sm hover:shadow-md transition flex flex-col justify-between overflow-hidden">
+                    <div>
+                        <div class="bg-ritter-dark text-white p-6 flex items-center justify-between">
+                            <div>
+                                <span class="text-xs uppercase tracking-widest text-ritter-red font-bold">Section 05</span>
+                                <h3 class="font-heading font-bold text-2xl mt-0.5" data-i18n="cardServiceTitle">Workshop Service</h3>
+                            </div>
+                            <div class="w-12 h-12 rounded-lg bg-white/10 flex items-center justify-center">
+                                <i data-lucide="settings" class="w-6 h-6 text-amber-400"></i>
+                            </div>
+                        </div>
+                        <div class="p-8">
+                            <p class="text-gray-700 mb-6">
+                                Specialized maintenance, structural repairs, and modern systems upgrades for UNICAT and all premium expedition builds.
+                            </p>
+                            <ul class="space-y-3.5 text-gray-700 text-base">
+                                <li class="flex items-start gap-3">
+                                    <i data-lucide="check-circle-2" class="w-5 h-5 text-ritter-red shrink-0 mt-1"></i>
+                                    <span><strong>Maintenance & Inspections:</strong> Pre-trip mechanical servicing of chassis, cabin mounts, and seals.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i data-lucide="check-circle-2" class="w-5 h-5 text-ritter-red shrink-0 mt-1"></i>
+                                    <span><strong>Technical Upgrades:</strong> Lithium battery banks, solar arrays, water purification & Starlink integration.</span>
+                                </li>
+                                <li class="flex items-start gap-3">
+                                    <i data-lucide="check-circle-2" class="w-5 h-5 text-ritter-red shrink-0 mt-1"></i>
+                                    <span><strong>Accident & Cabin Repairs:</strong> GFK sandwich panel repairs, window retrofits, and wheel conversions.</span>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="px-8 pb-8 pt-4 border-t border-gray-100">
+                        <button onclick="prefillInquiry('Service: Maintenance, Repairs & Vehicle Upgrades')" class="w-full py-3 px-4 rounded-md bg-ritter-light hover:bg-ritter-dark hover:text-white text-ritter-dark font-semibold text-base inline-flex items-center justify-center gap-2 transition">
+                            <span>Book Workshop Service</span>
+                            <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. SPECIALIST PRODUCTS CATALOG (Aluminium Wheels, Locking Systems, Windows, Doors & Hatches) -->
+    <section id="products" class="scroll-mt-24 py-20 bg-ritter-light border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                <div>
+                    <span class="text-ritter-red font-bold uppercase tracking-wider text-sm">06 / Specialist Components</span>
+                    <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-ritter-dark mt-2">
+                        Expedition-Grade Products & Hardware
+                    </h2>
+                    <p class="text-gray-600 mt-2 max-w-2xl">
+                        Developed in cooperation with specialist German manufacturers. Tested under extreme torsional stress, sub-zero temperatures, and desert conditions.
+                    </p>
+                </div>
+
+                <!-- Product Category Filter -->
+                <div class="flex flex-wrap gap-2" role="group" aria-label="Product category filter">
+                    <button onclick="filterProducts('all')" data-filter="all" class="prod-filter-btn px-4 py-2 rounded-md text-sm font-semibold bg-ritter-dark text-white transition">
+                        All Products (4)
+                    </button>
+                    <button onclick="filterProducts('wheels')" data-filter="wheels" class="prod-filter-btn px-4 py-2 rounded-md text-sm font-semibold bg-white text-gray-700 border border-gray-300 hover:border-ritter-dark transition">
+                        Aluminium Wheels
+                    </button>
+                    <button onclick="filterProducts('locks')" data-filter="locks" class="prod-filter-btn px-4 py-2 rounded-md text-sm font-semibold bg-white text-gray-700 border border-gray-300 hover:border-ritter-dark transition">
+                        Locking Systems
+                    </button>
+                    <button onclick="filterProducts('openings')" data-filter="openings" class="prod-filter-btn px-4 py-2 rounded-md text-sm font-semibold bg-white text-gray-700 border border-gray-300 hover:border-ritter-dark transition">
+                        Windows, Doors & Hatches
+                    </button>
+                </div>
+            </div>
+
+            <!-- Product Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+
+                <!-- Product 1: Forged Aluminium Wheel (Sample product mentioned in brief) -->
+                <div class="product-card bg-white rounded-xl border border-gray-200 shadow-sm hover:shadow-lg transition flex flex-col justify-between overflow-hidden" data-category="wheels">
+                    <div>
+                        <div class="h-56 bg-gradient-to-br from-gray-900 to-gray-800 relative flex items-center justify-center p-6">
+                            <span class="absolute top-3 left-3 bg-ritter-red text-white text-xs font-bold uppercase px-2.5 py-1 rounded">
+                                Featured Sample
+                            </span>
+                            <!-- Precision SVG illustration of Heavy-Duty Forged Beadlock Aluminium Wheel -->
+                            <svg viewBox="0 0 200 200" class="w-40 h-40 text-gray-200 drop-shadow-xl" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <circle cx="100" cy="100" r="88" stroke="#9CA3AF" stroke-width="8" fill="#1F2937"/>
+                                <circle cx="100" cy="100" r="76" stroke="#E5E7EB" stroke-width="4" stroke-dasharray="6 6"/>
+                                <circle cx="100" cy="100" r="64" stroke="#D1D5DB" stroke-width="10" fill="#374151"/>
+                                <!-- 10 Ventilation Holes -->
+                                <circle cx="100" cy="52" r="7" fill="#111827"/>
+                                <circle cx="134" cy="66" r="7" fill="#111827"/>
+                                <circle cx="148" cy="100" r="7" fill="#111827"/>
+                                <circle cx="134" cy="134" r="7" fill="#111827"/>
+                                <circle cx="100" cy="148" r="7" fill="#111827"/>
+                                <circle cx="66" cy="134" r="7" fill="#111827"/>
+                                <circle cx="52" cy="100" r="7" fill="#111827"/>
+                                <circle cx="66" cy="66" r="7" fill="#111827"/>
+                                <!-- Hub & 10 Lug Studs -->
+                                <circle cx="100" cy="100" r="32" fill="#111827" stroke="#9CA3AF" stroke-width="4"/>
+                                <circle cx="100" cy="76" r="2.5" fill="#F3F4F6"/>
+                                <circle cx="117" cy="83" r="2.5" fill="#F3F4F6"/>
+                                <circle cx="124" cy="100" r="2.5" fill="#F3F4F6"/>
+                                <circle cx="117" cy="117" r="2.5" fill="#F3F4F6"/>
+                                <circle cx="100" cy="124" r="2.5" fill="#F3F4F6"/>
+                                <circle cx="83" cy="117" r="2.5" fill="#F3F4F6"/>
+                                <circle cx="76" cy="100" r="2.5" fill="#F3F4F6"/>
+                                <circle cx="83" cy="83" r="2.5" fill="#F3F4F6"/>
+                            </svg>
+                        </div>
+                        <div class="p-6">
+                            <span class="text-xs font-bold uppercase tracking-wider text-gray-500">Wheels & Tyres</span>
+                            <h3 class="font-heading font-bold text-xl text-ritter-dark mt-1 mb-2">
+                                Heavy-Duty Forged Aluminium Wheels
+                            </h3>
+                            <p class="text-gray-600 text-sm mb-4">
+                                High-load forged aluminium wheels (20" & 22.5") with optional beadlock ring and CTIS valve protection for MAN, Mercedes & Unimog.
+                            </p>
+                            <div class="text-xs text-gray-500 bg-ritter-light p-3 rounded space-y-1">
+                                <p>• <strong>Load Rating:</strong> Up to 5,000 kg per wheel</p>
+                                <p>• <strong>Weight Saving:</strong> ~40% lighter than steel</p>
+                                <p>• <strong>Approval:</strong> TÜV certified</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6">
+                        <button onclick="prefillInquiry('Product Enquiry: Forged Aluminium Wheels (20 / 22.5 inch)')" class="w-full py-2.5 px-4 rounded bg-ritter-red hover:bg-ritter-redDark text-white font-semibold text-sm inline-flex items-center justify-center gap-2 transition">
+                            <i data-lucide="mail" class="w-4 h-4"></i>
+                            <span>Enquire Directly</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 2: Multi-Point Locking Systems -->
+                <div class="product-card bg-white rounded-xl border border-gray-200 shadow-sm hover:shadow-lg transition flex flex-col justify-between overflow-hidden" data-category="locks">
+                    <div>
+                        <div class="h-56 bg-gradient-to-br from-slate-800 to-slate-900 relative flex items-center justify-center p-6">
+                            <svg viewBox="0 0 200 200" class="w-36 h-36 text-gray-200" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="45" y="30" width="110" height="140" rx="10" fill="#334155" stroke="#94A3B8" stroke-width="5"/>
+                                <rect x="65" y="55" width="70" height="45" rx="6" fill="#1E293B" stroke="#CBD5E1" stroke-width="3"/>
+                                <circle cx="100" cy="130" r="16" fill="#C8232C" stroke="#F8FAFC" stroke-width="3"/>
+                                <path d="M100 124V136M95 128H105" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
+                                <line x1="25" y1="65" x2="45" y2="65" stroke="#E2E8F0" stroke-width="6" stroke-linecap="round"/>
+                                <line x1="25" y1="135" x2="45" y2="135" stroke="#E2E8F0" stroke-width="6" stroke-linecap="round"/>
+                                <line x1="155" y1="65" x2="175" y2="65" stroke="#E2E8F0" stroke-width="6" stroke-linecap="round"/>
+                                <line x1="155" y1="135" x2="175" y2="135" stroke="#E2E8F0" stroke-width="6" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <div class="p-6">
+                            <span class="text-xs font-bold uppercase tracking-wider text-gray-500">Security Hardware</span>
+                            <h3 class="font-heading font-bold text-xl text-ritter-dark mt-1 mb-2">
+                                Multi-Point Expedition Locking Systems
+                            </h3>
+                            <p class="text-gray-600 text-sm mb-4">
+                                Burglar-resistant stainless-steel 3-point and 4-point locking mechanisms with thermal-bridge-free integration for cabin doors and storage flaps.
+                            </p>
+                            <div class="text-xs text-gray-500 bg-ritter-light p-3 rounded space-y-1">
+                                <p>• <strong>Material:</strong> V4A Stainless Steel / Anodized Alu</p>
+                                <p>• <strong>Keying:</strong> Unified single-key cylinder</p>
+                                <p>• <strong>Protection:</strong> Dust & waterproof IP67</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6">
+                        <button onclick="prefillInquiry('Product Enquiry: Multi-Point Locking Systems')" class="w-full py-2.5 px-4 rounded bg-ritter-red hover:bg-ritter-redDark text-white font-semibold text-sm inline-flex items-center justify-center gap-2 transition">
+                            <i data-lucide="mail" class="w-4 h-4"></i>
+                            <span>Enquire Directly</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 3: High-Altitude Expedition Windows -->
+                <div class="product-card bg-white rounded-xl border border-gray-200 shadow-sm hover:shadow-lg transition flex flex-col justify-between overflow-hidden" data-category="openings">
+                    <div>
+                        <div class="h-56 bg-gradient-to-br from-gray-800 to-slate-900 relative flex items-center justify-center p-6">
+                            <svg viewBox="0 0 200 200" class="w-40 h-40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="25" y="45" width="150" height="110" rx="8" fill="#1E293B" stroke="#CBD5E1" stroke-width="6"/>
+                                <rect x="37" y="57" width="126" height="86" rx="4" fill="#0F172A" stroke="#64748B" stroke-width="3"/>
+                                <line x1="50" y1="125" x2="95" y2="70" stroke="#38BDF8" stroke-width="3" stroke-opacity="0.6"/>
+                                <line x1="70" y1="130" x2="125" y2="65" stroke="#38BDF8" stroke-width="2" stroke-opacity="0.4"/>
+                                <circle cx="60" cy="143" r="3" fill="#E2E8F0"/>
+                                <circle cx="100" cy="143" r="3" fill="#E2E8F0"/>
+                                <circle cx="140" cy="143" r="3" fill="#E2E8F0"/>
+                            </svg>
+                        </div>
+                        <div class="p-6">
+                            <span class="text-xs font-bold uppercase tracking-wider text-gray-500">Glazing & Insulation</span>
+                            <h3 class="font-heading font-bold text-xl text-ritter-dark mt-1 mb-2">
+                                Double-Glazed Real Glass Windows
+                            </h3>
+                            <p class="text-gray-600 text-sm mb-4">
+                                Scratch-proof, double-insulated safety glass windows with integrated pressure compensation for high-altitude mountain passes up to 5,500m.
+                            </p>
+                            <div class="text-xs text-gray-500 bg-ritter-light p-3 rounded space-y-1">
+                                <p>• <strong>Glazing:</strong> Tempered / Laminated Security Glass</p>
+                                <p>• <strong>Blinds:</strong> Integrated blackout & mosquito screen</p>
+                                <p>• <strong>Sizes:</strong> Custom & standard cut-outs</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6">
+                        <button onclick="prefillInquiry('Product Enquiry: Double-Glazed Expedition Windows')" class="w-full py-2.5 px-4 rounded bg-ritter-red hover:bg-ritter-redDark text-white font-semibold text-sm inline-flex items-center justify-center gap-2 transition">
+                            <i data-lucide="mail" class="w-4 h-4"></i>
+                            <span>Enquire Directly</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product 4: Insulated Doors & Roof Hatches -->
+                <div class="product-card bg-white rounded-xl border border-gray-200 shadow-sm hover:shadow-lg transition flex flex-col justify-between overflow-hidden" data-category="openings">
+                    <div>
+                        <div class="h-56 bg-gradient-to-br from-slate-900 to-gray-800 relative flex items-center justify-center p-6">
+                            <svg viewBox="0 0 200 200" class="w-36 h-36" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="50" y="25" width="100" height="150" rx="8" fill="#334155" stroke="#E2E8F0" stroke-width="5"/>
+                                <rect x="65" y="42" width="70" height="55" rx="4" fill="#0F172A" stroke="#94A3B8" stroke-width="3"/>
+                                <rect x="128" y="108" width="12" height="24" rx="2" fill="#C8232C"/>
+                                <line x1="50" y1="50" x2="42" y2="50" stroke="#94A3B8" stroke-width="6"/>
+                                <line x1="50" y1="100" x2="42" y2="100" stroke="#94A3B8" stroke-width="6"/>
+                                <line x1="50" y1="150" x2="42" y2="150" stroke="#94A3B8" stroke-width="6"/>
+                            </svg>
+                        </div>
+                        <div class="p-6">
+                            <span class="text-xs font-bold uppercase tracking-wider text-gray-500">Cabin Access</span>
+                            <h3 class="font-heading font-bold text-xl text-ritter-dark mt-1 mb-2">
+                                Expedition Doors, Flaps & Roof Hatches
+                            </h3>
+                            <p class="text-gray-600 text-sm mb-4">
+                                Custom-milled GFK composite entrance doors, crawl-through cab passages, and walkable marine-grade roof hatches with double EPDM sealing.
+                            </p>
+                            <div class="text-xs text-gray-500 bg-ritter-light p-3 rounded space-y-1">
+                                <p>• <strong>Wall Thickness:</strong> 50 mm – 80 mm sandwich</p>
+                                <p>• <strong>Sealing:</strong> Dual circumambient hollow gaskets</p>
+                                <p>• <strong>Hinges:</strong> Heavy-duty stainless steel</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6">
+                        <button onclick="prefillInquiry('Product Enquiry: Insulated Doors & Roof Hatches')" class="w-full py-2.5 px-4 rounded bg-ritter-red hover:bg-ritter-redDark text-white font-semibold text-sm inline-flex items-center justify-center gap-2 transition">
+                            <i data-lucide="mail" class="w-4 h-4"></i>
+                            <span>Enquire Directly</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. PRE-OWNED EXPEDITION VEHICLES (Highlighting the Black Pre-Owned Vehicle & Fleet from Brief) -->
+    <section id="preowned" class="scroll-mt-24 py-20 bg-white border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                <div>
+                    <span class="text-ritter-red font-bold uppercase tracking-wider text-sm">07 / Certified Pre-Owned</span>
+                    <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-ritter-dark mt-2">
+                        Pre-Owned Expedition Vehicles for Sale
+                    </h2>
+                    <p class="text-gray-600 mt-2 max-w-2xl">
+                        Every pre-owned expedition vehicle offered by RITTER GLOBAL SERVICES undergoes a rigorous multi-point technical inspection and servicing in our German workshop.
+                    </p>
+                </div>
+                <div class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-ritter-light border border-gray-200 text-sm font-semibold text-ritter-dark">
+                    <i data-lucide="shield" class="w-5 h-5 text-ritter-red"></i>
+                    <span>Inspected personally by Thomas Ritter</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                
+                <!-- FEATURED BLACK PRE-OWNED VEHICLE (Specifically referenced in user prompt) -->
+                <div class="lg:col-span-7 bg-ritter-dark text-white rounded-2xl overflow-hidden shadow-xl border border-gray-800 flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-72 sm:h-80 overflow-hidden bg-black">
+                            <img 
+                                src="https://www.designarena.ai/u/46cac8c4-a6ef-452f-bc48-9c166125c678" 
+                                alt="Pre-Owned Expedition Vehicles at RITTER GLOBAL SERVICES" 
+                                class="w-full h-full object-cover object-right scale-105 opacity-90"
+                            />
+                            <div class="absolute inset-0 bg-gradient-to-t from-ritter-dark via-ritter-dark/30 to-transparent"></div>
+                            <div class="absolute top-4 left-4 flex flex-wrap gap-2">
+                                <span class="px-3 py-1 rounded bg-ritter-red text-white text-xs font-bold uppercase tracking-wider shadow">
+                                    Featured Pre-Owned Offer
+                                </span>
+                                <span class="px-3 py-1 rounded bg-black/80 text-gray-200 text-xs font-semibold border border-white/20">
+                                    Black / Charcoal Edition • Immediate Availability
+                                </span>
+                            </div>
+                            <div class="absolute bottom-4 left-6 right-6 flex items-end justify-between">
+                                <div>
+                                    <p class="text-xs uppercase tracking-widest text-amber-400 font-bold">Ref. #RGS-2026-BLK</p>
+                                    <h3 class="font-heading font-extrabold text-2xl sm:text-3xl text-white">
+                                        MAN TGM 18.340 4x4 Expedition Vehicle (Black)
+                                    </h3>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="p-6 sm:p-8">
+                            <p class="text-gray-300 mb-6 leading-relaxed">
+                                Exceptionally maintained long-range 4x4 expedition vehicle finished in obsidian black/anthracite. Equipped with a torsion-free 3-point kinematic subframe, double-insulated GFK composite cabin, and full autonomous off-grid energy suite.
+                            </p>
+
+                            <!-- Technical Specs Grid -->
+                            <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 p-4 rounded-xl bg-white/5 border border-white/10 mb-6">
+                                <div>
+                                    <span class="text-xs text-gray-400 block">Chassis / Drive</span>
+                                    <span class="font-bold text-white text-sm">4x4 Permanent + 3 Locks</span>
+                                </div>
+                                <div>
+                                    <span class="text-xs text-gray-400 block">Engine Output</span>
+                                    <span class="font-bold text-white text-sm">340 HP / Euro 5 (No AdBlue)</span>
+                                </div>
+                                <div>
+                                    <span class="text-xs text-gray-400 block">Autonomy</span>
+                                    <span class="font-bold text-white text-sm">800L Diesel / 600L Water</span>
+                                </div>
+                                <div>
+                                    <span class="text-xs text-gray-400 block">Wheels</span>
+                                    <span class="font-bold text-white text-sm">Forged Alu + Beadlock</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="px-6 sm:px-8 pb-8 pt-4 border-t border-white/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <span class="text-xs uppercase text-gray-400 block">Price & Full Dossier</span>
+                            <span class="font-heading font-bold text-xl text-white">Price on Application (VAT Qualifying)</span>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <button onclick="openVehicleModal('MAN TGM 18.340 4x4 (Black Pre-Owned)')" class="px-4 py-3 rounded-md bg-white/10 hover:bg-white/20 text-white font-semibold text-sm transition">
+                                View Spec Sheet
+                            </button>
+                            <button onclick="prefillInquiry('Pre-Owned Vehicle Enquiry: Black MAN TGM 18.340 4x4 (#RGS-2026-BLK)')" class="px-5 py-3 rounded-md bg-ritter-red hover:bg-ritter-redDark text-white font-semibold text-sm inline-flex items-center gap-2 transition">
+                                <span>Request Dossier</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ADDITIONAL PRE-OWNED & BROKERAGE LISTINGS -->
+                <div class="lg:col-span-5 flex flex-col justify-between gap-6">
+                    
+                    <!-- Vehicle 2 -->
+                    <div class="bg-ritter-light rounded-xl p-6 border border-gray-200 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="px-2.5 py-0.5 rounded bg-amber-100 text-amber-900 text-xs font-bold uppercase">Workshop Inspected</span>
+                                <span class="text-xs font-semibold text-gray-500">Ref. #RGS-2026-02</span>
+                            </div>
+                            <h4 class="font-heading font-bold text-xl text-ritter-dark mb-2">
+                                MAN TGA 6x6 Heavy Expedition Truck
+                            </h4>
+                            <p class="text-gray-600 text-sm mb-4">
+                                Proven UNICAT-heritage 6x6 global cruiser with integrated motorcycle lift, 1,200W solar array, and recently overhauled drivetrain at our German facility.
+                            </p>
+                        </div>
+                        <div class="flex items-center justify-between pt-4 border-t border-gray-200">
+                            <span class="text-sm font-bold text-ritter-dark">Location: Germany</span>
+                            <button onclick="prefillInquiry('Pre-Owned Vehicle Enquiry: MAN TGA 6x6 (#RGS-2026-02)')" class="text-sm font-bold text-ritter-red hover:underline inline-flex items-center gap-1">
+                                <span>Enquire Directly</span>
+                                <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Vehicle 3: Sell / Consign Your Vehicle -->
+                    <div class="bg-white rounded-xl p-6 border-2 border-dashed border-gray-300 flex flex-col justify-between">
+                        <div>
+                            <div class="w-10 h-10 rounded-lg bg-red-50 text-ritter-red flex items-center justify-center mb-3">
+                                <i data-lucide="truck" class="w-5 h-5"></i>
+                            </div>
+                            <h4 class="font-heading font-bold text-xl text-ritter-dark mb-2">
+                                Looking to Sell or Acquire a Specific Vehicle?
+                            </h4>
+                            <p class="text-gray-600 text-sm mb-4">
+                                Through Thomas Ritter’s international network of owners, we discreetly broker high-grade pre-owned UNICAT and custom expedition vehicles worldwide.
+                            </p>
+                        </div>
+                        <button onclick="prefillInquiry('Pre-Owned Brokerage: Looking to Buy / Sell an Expedition Vehicle')" class="w-full py-2.5 px-4 rounded bg-ritter-dark hover:bg-ritter-slate text-white font-semibold text-sm transition">
+                            Contact Our Brokerage Desk
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. NEWS & INFORMATIONAL VIDEOS (Self-Publishable WordPress Layout + Video Player Modal) -->
+    <section id="news" class="scroll-mt-24 py-20 bg-ritter-light border-b border-gray-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                <div>
+                    <span class="text-ritter-red font-bold uppercase tracking-wider text-sm">08 / News & Knowledge Base</span>
+                    <h2 class="font-heading font-extrabold text-3xl sm:text-4xl text-ritter-dark mt-2">
+                        Latest News & Informational Videos
+                    </h2>
+                    <p class="text-gray-600 mt-2 max-w-2xl">
+                        Practical insights from Thomas Ritter’s 50 years of field experience, plus company updates from our headquarters in Germany.
+                    </p>
+                </div>
+                <button onclick="openBannerEditor()" class="self-start md:self-auto inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-white border border-gray-300 text-sm font-semibold text-gray-700 hover:border-ritter-dark transition">
+                    <i data-lucide="plus-circle" class="w-4 h-4 text-ritter-red"></i>
+                    <span>Simulate Self-Publish News</span>
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+                <!-- Video Card 1 -->
+                <article class="bg-white rounded-xl border border-gray-200 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-52 bg-ritter-dark group cursor-pointer" onclick="openVideoModal('Choosing the Right Expedition Chassis: 4x4 vs. 6x6', 'Thomas Ritter explains axle loads, torsional frame flexibility, and global serviceability across MAN, Mercedes-Benz, and Unimog platforms.')">
+                            <img 
+                                src="https://www.designarena.ai/u/46cac8c4-a6ef-452f-bc48-9c166125c678" 
+                                alt="Expedition Chassis Video" 
+                                class="w-full h-full object-cover opacity-70 group-hover:scale-105 transition duration-500"
+                            />
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <div class="w-16 h-16 rounded-full bg-ritter-red text-white flex items-center justify-center shadow-lg group-hover:scale-110 transition">
+                                    <i data-lucide="play" class="w-7 h-7 fill-current ml-0.5"></i>
+                                </div>
+                            </div>
+                            <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-black/80 text-white text-xs font-bold uppercase tracking-wider">
+                                Informational Video • 14:20
+                            </span>
+                        </div>
+                        <div class="p-6">
+                            <time class="text-xs font-semibold text-gray-500 uppercase">Episode 01 • Technical Series</time>
+                            <h3 class="font-heading font-bold text-xl text-ritter-dark mt-1 mb-2">
+                                Choosing the Right Expedition Chassis: 4x4 vs. 6x6
+                            </h3>
+                            <p class="text-gray-600 text-sm">
+                                Thomas Ritter shares decades of real-world insights on wheelbase geometry, single vs. twin tyres, and emission standards outside Europe.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6">
+                        <button onclick="openVideoModal('Choosing the Right Expedition Chassis: 4x4 vs. 6x6', 'Thomas Ritter explains axle loads, torsional frame flexibility, and global serviceability across MAN, Mercedes-Benz, and Unimog platforms.')" class="text-sm font-bold text-ritter-red hover:underline inline-flex items-center gap-1.5">
+                            <span>Watch Video Briefing</span>
+                            <i data-lucide="play-circle" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- Video Card 2 -->
+                <article class="bg-white rounded-xl border border-gray-200 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-52 bg-ritter-slate group cursor-pointer" onclick="openVideoModal('Why Forged Aluminium Wheels Matter Off-Road', 'A hands-on walkthrough of unsprung weight reduction, beadlock rings for low tire pressure in sand, and field tire changes.')">
+                            <div class="w-full h-full flex items-center justify-center bg-gradient-to-br from-slate-800 to-gray-900">
+                                <i data-lucide="disc" class="w-24 h-24 text-white/20"></i>
+                            </div>
+                            <div class="absolute inset-0 flex items-center justify-center">
+                                <div class="w-16 h-16 rounded-full bg-ritter-red text-white flex items-center justify-center shadow-lg group-hover:scale-110 transition">
+                                    <i data-lucide="play" class="w-7 h-7 fill-current ml-0.5"></i>
+                                </div>
+                            </div>
+                            <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-black/80 text-white text-xs font-bold uppercase tracking-wider">
+                                Product Video • 09:45
+                            </span>
+                        </div>
+                        <div class="p-6">
+                            <time class="text-xs font-semibold text-gray-500 uppercase">Episode 02 • Component Focus</time>
+                            <h3 class="font-heading font-bold text-xl text-ritter-dark mt-1 mb-2">
+                                Forged Aluminium Wheels & Beadlock Systems Explained
+                            </h3>
+                            <p class="text-gray-600 text-sm">
+                                How switching from heavy multi-piece steel rims to forged aluminium improves suspension longevity, braking, and sand traction.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6">
+                        <button onclick="openVideoModal('Why Forged Aluminium Wheels Matter Off-Road', 'A hands-on walkthrough of unsprung weight reduction, beadlock rings for low tire pressure in sand, and field tire changes.')" class="text-sm font-bold text-ritter-red hover:underline inline-flex items-center gap-1.5">
+                            <span>Watch Video Briefing</span>
+                            <i data-lucide="play-circle" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </article>
+
+                <!-- News Article Card 3 -->
+                <article class="bg-white rounded-xl border border-gray-200 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col justify-between">
+                    <div>
+                        <div class="h-52 bg-ritter-dark relative overflow-hidden">
+                            <img 
+                                src="https://www.designarena.ai/u/46cac8c4-a6ef-452f-bc48-9c166125c678" 
+                                alt="RITTER GLOBAL SERVICES Facility" 
+                                class="w-full h-full object-cover object-left"
+                            />
+                            <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-ritter-red text-white text-xs font-bold uppercase tracking-wider">
+                                Company News
+                            </span>
+                        </div>
+                        <div class="p-6">
+                            <time class="text-xs font-semibold text-gray-500 uppercase">Company Update • Germany</time>
+                            <h3 class="font-heading font-bold text-xl text-ritter-dark mt-1 mb-2">
+                                Expanded Service Bay & North America Shipping Schedule
+                            </h3>
+                            <p class="text-gray-600 text-sm">
+                                Our German headquarters is now accepting bookings for spring pre-departure inspections and consolidated RoRo shipments from Antwerp & Bremerhaven.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="px-6 pb-6">
+                        <a href="#contact" class="text-sm font-bold text-ritter-dark hover:text-ritter-red inline-flex items-center gap-1.5">
+                            <span>Reserve a Service Slot</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. CONTACT & DIRECT ENQUIRY SECTION -->
+    <section id="contact" class="scroll-mt-24 py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                
+                <!-- Contact Information -->
+                <div class="lg:col-span-5 flex flex-col justify-between bg-ritter-dark text-white p-8 sm:p-10 rounded-2xl">
+                    <div>
+                        <span class="text-ritter-red font-bold uppercase tracking-wider text-sm">09 / Direct Contact</span>
+                        <h2 class="font-heading font-extrabold text-3xl text-white mt-2 mb-4">
+                            Speak Directly with Our Team
+                        </h2>
+                        <p class="text-gray-300 mb-8 leading-relaxed">
+                            Whether you are planning an expedition vehicle, looking for specialist components, or interested in one of our pre-owned trucks, we welcome your enquiry in English or German.
+                        </p>
+
+                        <div class="space-y-6">
+                            <div class="flex items-start gap-4">
+                                <div class="w-11 h-11 rounded-lg bg-white/10 flex items-center justify-center shrink-0">
+                                    <i data-lucide="building-2" class="w-5 h-5 text-ritter-red"></i>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-white">RITTER GLOBAL SERVICES GmbH</p>
+                                    <p class="text-gray-300 text-sm">Managing Director: Thomas Ritter</p>
+                                    <p class="text-gray-300 text-sm">Building 31 • Baden-Württemberg, Germany</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="w-11 h-11 rounded-lg bg-white/10 flex items-center justify-center shrink-0">
+                                    <i data-lucide="phone-call" class="w-5 h-5 text-ritter-red"></i>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-white">Telephone Consultation</p>
+                                    <p class="text-gray-300 text-sm">+49 (0) 7246 / 94 28 80</p>
+                                    <p class="text-gray-400 text-xs mt-0.5">Mon – Fri: 08:30 – 17:30 CET</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start gap-4">
+                                <div class="w-11 h-11 rounded-lg bg-white/10 flex items-center justify-center shrink-0">
+                                    <i data-lucide="mail" class="w-5 h-5 text-ritter-red"></i>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-white">Email Enquiries</p>
+                                    <p class="text-gray-300 text-sm">info@ritter-global-services.com</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-10 pt-6 border-t border-white/15">
+                        <p class="text-xs uppercase tracking-wider text-gray-400 font-semibold mb-2">Workshop Visits</p>
+                        <p class="text-sm text-gray-300">
+                            Personal consultations and pre-owned vehicle inspections are gladly arranged by prior appointment.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Direct Enquiry Form -->
+                <div class="lg:col-span-7 bg-ritter-light p-8 sm:p-10 rounded-2xl border border-gray-200">
+                    <h3 class="font-heading font-bold text-2xl text-ritter-dark mb-2">
+                        Send a Direct Enquiry
+                    </h3>
+                    <p class="text-gray-600 text-base mb-6">
+                        Select a topic or product below and our team will respond promptly.
+                    </p>
+
+                    <form id="enquiry-form" onsubmit="handleFormSubmit(event)" class="space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="name" class="block text-sm font-bold text-gray-800 mb-1.5">Full Name *</label>
+                                <input type="text" id="name" required placeholder="e.g. James Anderson" class="w-full px-4 py-3 rounded-lg border border-gray-300 bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-ritter-red">
+                            </div>
+                            <div>
+                                <label for="email" class="block text-sm font-bold text-gray-800 mb-1.5">Email Address *</label>
+                                <input type="email" id="email" required placeholder="name@example.com" class="w-full px-4 py-3 rounded-lg border border-gray-300 bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-ritter-red">
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="phone" class="block text-sm font-bold text-gray-800 mb-1.5">Phone / WhatsApp ( with Country Code)</label>
+                                <input type="tel" id="phone" placeholder="+1 / +44 / +49 ..." class="w-full px-4 py-3 rounded-lg border border-gray-300 bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-ritter-red">
+                            </div>
+                            <div>
+                                <label for="country" class="block text-sm font-bold text-gray-800 mb-1.5">Country of Residence</label>
+                                <input type="text" id="country" placeholder="e.g. United States, UK, Germany" class="w-full px-4 py-3 rounded-lg border border-gray-300 bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-ritter-red">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="subject" class="block text-sm font-bold text-gray-800 mb-1.5">Enquiry Subject / Product *</label>
+                            <input type="text" id="subject" required value="General Consulting & Product Enquiry" class="w-full px-4 py-3 rounded-lg border border-gray-300 bg-white text-gray-900 font-medium focus:outline-none focus:ring-2 focus:ring-ritter-red">
+                        </div>
+
+                        <div>
+                            <label for="message" class="block text-sm font-bold text-gray-800 mb-1.5">Your Message / Vehicle Details *</label>
+                            <textarea id="message" rows="4" required placeholder="Please tell us about your current expedition vehicle, planned project, or the products you wish to enquire about..." class="w-full px-4 py-3 rounded-lg border border-gray-300 bg-white text-gray-900 focus:outline-none focus:ring-2 focus:ring-ritter-red"></textarea>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+                            <label class="inline-flex items-center gap-2.5 text-sm text-gray-600 cursor-pointer">
+                                <input type="checkbox" required class="w-4 h-4 accent-ritter-red rounded">
+                                <span>I agree to the processing of my data in accordance with the GDPR Privacy Policy.</span>
+                            </label>
+                            <button type="submit" class="px-8 py-4 rounded-lg bg-ritter-red hover:bg-ritter-redDark text-white font-bold text-base shadow-md inline-flex items-center justify-center gap-2 transition shrink-0">
+                                <span>Send Enquiry</span>
+                                <i data-lucide="send" class="w-4 h-4"></i>
+                            </button>
+                        </div>
+
+                        <!-- Form Feedback Alert -->
+                        <div id="form-success" class="hidden p-4 rounded-lg bg-emerald-50 border border-emerald-300 text-emerald-900 text-sm font-medium">
+                            ✓ Thank you for contacting RITTER GLOBAL SERVICES GmbH. Your enquiry has been logged and Thomas Ritter's team will respond shortly.
+                        </div>
+                    </form>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-ritter-dark text-gray-400 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 mb-12">
+                
+                <div class="lg:col-span-2">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 bg-white text-ritter-dark flex items-center justify-center rounded font-heading font-extrabold text-lg">
+                            RGS
+                        </div>
+                        <span class="font-heading font-bold text-white text-lg">
+                            RITTER GLOBAL SERVICES GmbH
+                        </span>
+                    </div>
+                    <p class="text-sm text-gray-400 leading-relaxed mb-4 max-w-md">
+                        Independent consulting, worldwide shipping & relocation, specialist maintenance, pre-owned sales, and heavy-duty expedition vehicle components. Led by Thomas Ritter.
+                    </p>
+                    <p class="text-xs text-gray-500">
+                        WordPress CMS Ready • Multilingual (EN / DE) • Responsive Architecture
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="font-heading font-bold text-white text-sm uppercase tracking-wider mb-4">Company</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#company" onclick="switchCompanyTab('history')" class="hover:text-white transition">History (50 Years)</a></li>
+                        <li><a href="#company" onclick="switchCompanyTab('concept')" class="hover:text-white transition">Concept</a></li>
+                        <li><a href="#company" onclick="switchCompanyTab('team')" class="hover:text-white transition">Team</a></li>
+                        <li><a href="#company" onclick="switchCompanyTab('references')" class="hover:text-white transition">References</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-heading font-bold text-white text-sm uppercase tracking-wider mb-4">Services & Sales</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#consulting" class="hover:text-white transition">Consulting</a></li>
+                        <li><a href="#support" class="hover:text-white transition">Worldwide Support</a></li>
+                        <li><a href="#service" class="hover:text-white transition">Workshop Service</a></li>
+                        <li><a href="#products" class="hover:text-white transition">Specialist Products</a></li>
+                        <li><a href="#preowned" class="hover:text-white transition">Pre-Owned Vehicles</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-heading font-bold text-white text-sm uppercase tracking-wider mb-4">Legal (Germany)</h4>
+                    <ul class="space-y-2.5 text-sm">
+                        <li><a href="#contact" class="hover:text-white transition">Impressum / Legal Notice</a></li>
+                        <li><a href="#contact" class="hover:text-white transition">Datenschutz / Privacy Policy</a></li>
+                        <li><a href="#contact" class="hover:text-white transition">Terms & Conditions (AGB)</a></li>
+                        <li><button onclick="openBannerEditor()" class="text-ritter-red hover:underline text-left">WordPress Admin Preview</button></li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <div class="pt-8 border-t border-gray-800 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-500 gap-4">
+                <p>© 2026–2027 RITTER GLOBAL SERVICES GmbH, Germany. All rights reserved.</p>
+                <div class="flex items-center gap-4">
+                    <button onclick="setLanguage('en')" class="hover:text-white">English (EN)</button>
+                    <span>•</span>
+                    <button onclick="setLanguage('de')" class="hover:text-white">Deutsch (DE)</button>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL 1: WORDPRESS BREAKING NEWS & SELF-EDIT SIMULATOR -->
+    <div id="cms-modal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-gray-200">
+            <div class="flex items-center justify-between pb-4 border-b border-gray-200 mb-5">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-3 h-3 rounded-full bg-ritter-red"></span>
+                    <h3 class="font-heading font-bold text-xl text-ritter-dark">WordPress Quick-Edit: Breaking News Banner</h3>
+                </div>
+                <button onclick="closeBannerEditor()" class="text-gray-400 hover:text-gray-700">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <p class="text-sm text-gray-600 mb-4">
+                As requested in your brief, you can easily update the top Breaking News announcement banner yourself at any time:
+            </p>
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold uppercase text-gray-700 mb-1">Banner Announcement Text</label>
+                    <textarea id="cms-banner-input" rows="3" class="w-full p-3 rounded-lg border border-gray-300 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-ritter-red">New Pre-Owned Arrival: MAN TGM 18.340 4x4 Expedition Truck now available for inspection at our headquarters in Germany.</textarea>
+                </div>
+                <div class="flex items-center justify-end gap-3 pt-2">
+                    <button onclick="closeBannerEditor()" class="px-4 py-2 rounded-lg border border-gray-300 text-sm font-semibold text-gray-700 hover:bg-gray-50">
+                        Cancel
+                    </button>
+                    <button onclick="saveBannerUpdate()" class="px-5 py-2 rounded-lg bg-ritter-red hover:bg-ritter-redDark text-white text-sm font-bold">
+                        Publish Live Banner
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 2: VIDEO BRIEFING & VEHICLE SPEC MODAL -->
+    <div id="info-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-xl w-full overflow-hidden shadow-2xl border border-gray-200">
+            <div class="bg-ritter-dark text-white p-6 flex items-center justify-between">
+                <h3 id="modal-title" class="font-heading font-bold text-xl">Information</h3>
+                <button onclick="closeInfoModal()" class="text-gray-400 hover:text-white">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+            <div class="p-6 sm:p-8">
+                <div class="aspect-video bg-ritter-slate rounded-xl mb-6 flex flex-col items-center justify-center text-white p-6 text-center relative overflow-hidden">
+                    <img src="https://www.designarena.ai/u/46cac8c4-a6ef-452f-bc48-9c166125c678" alt="Preview" class="absolute inset-0 w-full h-full object-cover opacity-35">
+                    <div class="relative z-10">
+                        <i data-lucide="video" class="w-12 h-12 text-amber-400 mx-auto mb-2"></i>
+                        <p class="font-heading font-bold text-lg">RITTER GLOBAL SERVICES • Media Player</p>
+                        <p class="text-xs text-gray-300 mt-1">Ready for self-hosted video or YouTube/Vimeo embed in WordPress</p>
+                    </div>
+                </div>
+                <p id="modal-description" class="text-gray-700 text-base leading-relaxed mb-6"></p>
+                <div class="flex justify-end gap-3">
+                    <button onclick="closeInfoModal()" class="px-5 py-2.5 rounded-lg bg-gray-100 hover:bg-gray-200 text-gray-800 font-semibold text-sm">
+                        Close
+                    </button>
+                    <button onclick="closeInfoModal(); prefillInquiry('Enquiry regarding video/vehicle briefing')" class="px-5 py-2.5 rounded-lg bg-ritter-red hover:bg-ritter-redDark text-white font-semibold text-sm">
+                        Ask a Question
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Company Subpage Tabs (History, Concept, Team, References)
+        function switchCompanyTab(tabName) {
+            const panels = ['history', 'concept', 'team', 'references'];
+            panels.forEach(name => {
+                const panel = document.getElementById('tab-panel-' + name);
+                const btn = document.getElementById('tab-btn-' + name);
+                if (name === tabName) {
+                    panel.classList.remove('hidden');
+                    btn.className = 'company-tab-btn px-4 py-2.5 rounded-md text-sm sm:text-base font-semibold bg-ritter-dark text-white transition';
+                } else {
+                    panel.classList.add('hidden');
+                    btn.className = 'company-tab-btn px-4 py-2.5 rounded-md text-sm sm:text-base font-semibold text-gray-700 hover:bg-gray-100 transition';
+                }
+            });
+        }
+
+        // Product Category Filter
+        function filterProducts(category) {
+            const cards = document.querySelectorAll('.product-card');
+            const buttons = document.querySelectorAll('.prod-filter-btn');
+
+            buttons.forEach(btn => {
+                if (btn.getAttribute('data-filter') === category) {
+                    btn.className = 'prod-filter-btn px-4 py-2 rounded-md text-sm font-semibold bg-ritter-dark text-white transition';
+                } else {
+                    btn.className = 'prod-filter-btn px-4 py-2 rounded-md text-sm font-semibold bg-white text-gray-700 border border-gray-300 hover:border-ritter-dark transition';
+                }
+            });
+
+            cards.forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        // Direct Product & Service Enquiry Prefill
+        function prefillInquiry(topic) {
+            const subjectInput = document.getElementById('subject');
+            const messageInput = document.getElementById('message');
+            subjectInput.value = topic;
+            messageInput.focus();
+            document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Handle Enquiry Form Submission
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            const successBox = document.getElementById('form-success');
+            successBox.classList.remove('hidden');
+            e.target.reset();
+            setTimeout(() => {
+                successBox.classList.add('hidden');
+            }, 7000);
+        }
+
+        // Breaking News Banner Controls
+        function dismissBanner() {
+            document.getElementById('breaking-news-banner').classList.add('hidden');
+        }
+        function openBannerEditor() {
+            document.getElementById('cms-modal').classList.remove('hidden');
+        }
+        function closeBannerEditor() {
+            document.getElementById('cms-modal').classList.add('hidden');
+        }
+        function saveBannerUpdate() {
+            const newText = document.getElementById('cms-banner-input').value;
+            if (newText.trim() !== '') {
+                document.getElementById('banner-text-display').textContent = newText;
+                document.getElementById('breaking-news-banner').classList.remove('hidden');
+            }
+            closeBannerEditor();
+        }
+
+        // Video & Spec Sheet Modal
+        function openVideoModal(title, description) {
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-description').textContent = description;
+            document.getElementById('info-modal').classList.remove('hidden');
+        }
+        function openVehicleModal(title) {
+            document.getElementById('modal-title').textContent = title;
+            document.getElementById('modal-description').textContent =
+                'Complete technical dossier includes chassis service history, body wall moisture & insulation certification, electrical lithium schema, forged aluminium wheel specs, and worldwide shipping options from Germany.';
+            document.getElementById('info-modal').classList.remove('hidden');
+        }
+        function closeInfoModal() {
+            document.getElementById('info-modal').classList.add('hidden');
+        }
+
+        // Bilingual Language Switcher (English / German)
+        const translations = {
+            en: {
+                bannerTag: 'Breaking News',
+                bannerText: 'New Pre-Owned Arrival: MAN TGM 18.340 4x4 Expedition Truck now available for inspection at our headquarters in Germany.',
+                bannerCta: 'View Vehicle →',
+                brandTagline: 'Expedition Vehicle Competence • Since 1977',
+                navHome: 'Home',
+                navCompany: 'Company',
+                navHistory: 'History',
+                navConcept: 'Concept',
+                navTeam: 'Team',
+                navReferences: 'References',
+                navConsulting: 'Consulting',
+                navSupport: 'Support',
+                navService: 'Service',
+                navProducts: 'Products',
+                navPreowned: 'Preowned',
+                navNews: 'News',
+                navContact: 'Contact',
+                heroBadge: 'Nearly 50 Years of Expedition Vehicle Engineering',
+                heroTitle: 'Independent Expertise for Global Expedition Vehicles.',
+                heroSubtitle: 'Led by Thomas Ritter—founder and former technical director of UNICAT GmbH—we advise discerning travellers on vehicle planning, worldwide logistics, specialist upgrades, and certified pre-owned expedition trucks.',
+                heroBtnPrimary: 'Explore Our Services',
+                heroBtnSecondary: 'Browse Specialist Products',
+                companyHeading: 'Decades of Real-World Expedition Knowledge',
+                cardConsultingTitle: 'Consulting',
+                cardSupportTitle: 'Worldwide Support',
+                cardServiceTitle: 'Workshop Service'
+            },
+            de: {
+                bannerTag: 'Aktuelle Meldung',
+                bannerText: 'Neuzugang Gebrauchtfahrzeuge: MAN TGM 18.340 4x4 Expeditionsmobil ab sofort an unserem Standort in Deutschland zu besichtigen.',
+                bannerCta: 'Zum Fahrzeug →',
+                brandTagline: 'Expeditionsfahrzeug-Kompetenz • Seit 1977',
+                navHome: 'Startseite',
+                navCompany: 'Unternehmen',
+                navHistory: 'Historie',
+                navConcept: 'Konzept',
+                navTeam: 'Team',
+                navReferences: 'Referenzen',
+                navConsulting: 'Beratung',
+                navSupport: 'Support',
+                navService: 'Service',
+                navProducts: 'Produkte',
+                navPreowned: 'Gebrauchte',
+                navNews: 'Aktuelles',
+                navContact: 'Kontakt',
+                heroBadge: 'Fast 50 Jahre Erfahrung im Expeditionsfahrzeugbau',
+                heroTitle: 'Unabhängige Expertise für weltweite Expeditionsfahrzeuge.',
+                heroSubtitle: 'Unter der Leitung von Thomas Ritter – Gründer und ehemaliger technischer Leiter der UNICAT GmbH – beraten wir anspruchsvolle Reisende bei Planung, weltweiter Verschiffung, Wartung sowie geprüften Gebrauchtfahrzeugen.',
+                heroBtnPrimary: 'Unsere Leistungen',
+                heroBtnSecondary: 'Spezialprodukte entdecken',
+                companyHeading: 'Jahrzehntelange Erfahrung aus der Praxis',
+                cardConsultingTitle: 'Beratung & Planung',
+                cardSupportTitle: 'Weltweiter Support',
+                cardServiceTitle: 'Werkstatt-Service'
+            }
+        };
+
+        function setLanguage(lang) {
+            const dict = translations[lang];
+            if (!dict) return;
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (dict[key]) {
+                    el.textContent = dict[key];
+                }
+            });
+
+            const btnEn = document.getElementById('lang-en');
+            const btnDe = document.getElementById('lang-de');
+            if (lang === 'de') {
+                btnDe.className = 'px-2.5 py-1 rounded text-xs font-bold bg-ritter-red text-white transition';
+                btnEn.className = 'px-2.5 py-1 rounded text-xs font-bold text-gray-300 hover:text-white transition';
+            } else {
+                btnEn.className = 'px-2.5 py-1 rounded text-xs font-bold bg-ritter-red text-white transition';
+                btnDe.className = 'px-2.5 py-1 rounded text-xs font-bold text-gray-300 hover:text-white transition';
+            }
+        }
+    </script>
+</body>
+</html>
